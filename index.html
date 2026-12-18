@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Bahan Ajar Digital IPA Kelas VIII — SMP Negeri 3 Bandung</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .card-hover { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -8px rgba(15, 23, 42, .12); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased flex flex-col">
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl">
+    <span id="toast-msg">Tautan disalin</span>
+  </div>
+
+  <!-- Header -->
+  <header class="border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-30">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-sm font-extrabold text-sm">
+          IPA
+        </div>
+        <div>
+          <h1 class="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">Portal Bahan Ajar Digital IPA Kelas VIII</h1>
+          <p class="text-xs text-slate-500">SMP Negeri 3 Bandung &bull; Penyusun: <span class="font-semibold text-slate-700">Isep Abdul Malik</span></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-semibold">
+        <span class="rounded-full bg-emerald-50 px-3 py-1.5 text-emerald-700 border border-emerald-200">
+          <span id="total-count">22</span> Modul Siap Pakai
+        </span>
+        <span class="hidden sm:inline-flex rounded-full bg-slate-100 px-3 py-1.5 text-slate-600 border border-slate-200">
+          HTML Interaktif &amp; ePUB 3
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="bg-gradient-to-br from-emerald-700 via-teal-700 to-cyan-800 text-white">
+    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-emerald-50 ring-1 ring-white/25">
+            Kurikulum Merdeka &bull; Fase D (Kelas 8-1 s.d. 8-9)
+          </span>
+          <h2 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
+            Pusat Modul Digital, Simulasi &amp; Asesmen IPA Kelas VIII
+          </h2>
+          <p class="mt-2 text-sm text-emerald-50/90 leading-relaxed">
+            Pilih bab atau cari topik materi di bawah. Setiap modul dilengkapi versi <strong>Web Interaktif (HTML)</strong> untuk dibuka langsung melalui browser/LMS dan paket <strong>ePUB 3</strong> untuk dibaca di Thorium Reader atau Sigil.
+          </p>
+        </div>
+
+        <!-- Author Card -->
+        <div class="shrink-0 rounded-2xl bg-white/10 p-4 backdrop-blur-sm ring-1 ring-white/20 text-sm">
+          <div class="text-xs uppercase tracking-wider text-emerald-100 font-semibold">Penyusun</div>
+          <div class="mt-0.5 text-base font-bold text-white">Isep Abdul Malik</div>
+          <div class="text-xs text-emerald-100">SMP Negeri 3 Bandung</div>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div class="relative flex-1">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Cari topik materi (misal: mikroskop, pencernaan, gempa, gelombang, PjBL)..."
+            class="w-full rounded-xl border-0 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-300"
+          />
+        </div>
+        <button
+          id="reset-btn"
+          type="button"
+          class="hidden rounded-xl bg-white/15 px-4 py-3 text-sm font-semibold text-white ring-1 ring-white/25 hover:bg-white/25 transition sm:w-auto"
+        >
+          Reset Filter
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Pills -->
+  <nav class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto no-scrollbar px-4 py-3 sm:px-6" id="filter-bar">
+      <!-- Populated by JS -->
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+      <p id="result-label" class="text-sm font-semibold text-slate-600">Menampilkan semua modul</p>
+      <p class="text-xs text-slate-500">Tip: Klik <strong>Salin Link LMS</strong> untuk menyematkan tautan modul langsung ke LMS.</p>
+    </div>
+
+    <div id="module-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- Populated by JS -->
+    </div>
+
+    <div id="empty-state" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
+      <p class="text-base font-bold text-slate-700">Modul tidak ditemukan</p>
+      <p class="mt-1 text-sm text-slate-500">Coba kata kunci lain atau pilih kategori <strong>Semua Bab</strong>.</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-6">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-center text-xs text-slate-500 sm:flex-row sm:px-6 sm:text-left">
+      <p>
+        &copy; 2026 <strong class="text-slate-700">Portal Bahan Ajar Digital IPA Kelas VIII</strong> &bull;
+        Penyusun: <strong class="text-slate-700">Isep Abdul Malik</strong> &bull;
+        <strong class="text-slate-700">SMP Negeri 3 Bandung</strong>
+      </p>
+      <p>Ubah nama file ini menjadi <code class="rounded bg-slate-100 px-1.5 py-0.5 text-slate-700">index.html</code> saat diunggah ke GitHub Pages atau Netlify bersama file modul.</p>
+    </div>
+  </footer>
+
+  <script>
+    const CATEGORIES = [
+      { id: 'all', label: 'Semua Bab' },
+      { id: 'model', label: 'Model PBL / PjBL' },
+      { id: 'bab1', label: 'Bab 1: Sel' },
+      { id: 'bab2', label: 'Bab 2: Sistem Tubuh' },
+      { id: 'bab3', label: 'Bab 3: Usaha & Energi' },
+      { id: 'bab4', label: 'Bab 4: Getaran & Cahaya' },
+      { id: 'bab5', label: 'Bab 5: Zat & Campuran' },
+      { id: 'bab6', label: 'Bab 6: Struktur Bumi' }
+    ];
+
+    const MODULES = [
+      // Bab 1: Pengenalan Sel
+      {
+        title: 'Sel dan Mikroskop (Model PjBL)',
+        subtitle: 'Investigasi Dunia Mikroskopis berbasis proyek dengan tema hijau, audio, komik, dan simulasi.',
+        bab: 'bab1',
+        babLabel: 'Bab 1 • Pengenalan Sel',
+        model: 'PjBL',
+        color: 'emerald',
+        html: 'IPA_Kelas8_Sel_dan_Mikroskop_PjBL_Hijau.html',
+        epub: 'IPA_Kelas8_Sel_dan_Mikroskop_PjBL_Hijau.epub',
+        sizeHtml: '5,2 MB',
+        sizeEpub: '4,7 MB'
+      },
+      {
+        title: 'Sel dan Mikroskop (Model PBL)',
+        subtitle: 'Investigasi Dunia Mikroskopis berbasis masalah dengan laboratorium virtual mikroskop & organel sel.',
+        bab: 'bab1',
+        babLabel: 'Bab 1 • Pengenalan Sel',
+        model: 'PBL',
+        color: 'rose',
+        html: 'IPA_Kelas8_Sel_dan_Mikroskop_PBL.html',
+        epub: 'IPA_Kelas8_Sel_dan_Mikroskop_PBL.epub',
+        sizeHtml: '0,6 MB',
+        sizeEpub: '0,3 MB'
+      },
+      {
+        title: 'Sel dan Mikroskop',
+        subtitle: 'Menjelajahi unit terkecil kehidupan, bagian mikroskop, dan cara pengamatan preparat.',
+        bab: 'bab1',
+        babLabel: 'Bab 1 • Pengenalan Sel',
+        model: null,
+        color: 'emerald',
+        html: 'IPA_Kelas8_Sel_dan_Mikroskop.html',
+        epub: 'IPA_Kelas8_Sel_dan_Mikroskop.epub',
+        sizeHtml: '6,3 MB',
+        sizeEpub: '4,6 MB'
+      },
+      {
+        title: 'Sel Hewan dan Sel Tumbuhan',
+        subtitle: 'Arsitektur mikroskopis kehidupan serta perbandingan organel sel hewan dan tumbuhan.',
+        bab: 'bab1',
+        babLabel: 'Bab 1 • Pengenalan Sel',
+        model: null,
+        color: 'emerald',
+        html: 'IPA_Kelas8_Sel_Hewan_Tumbuhan.html',
+        epub: 'IPA_Kelas8_Sel_Hewan_Tumbuhan.epub',
+        sizeHtml: '6,3 MB',
+        sizeEpub: '4,6 MB'
+      },
+      {
+        title: 'Spesialisasi Sel',
+        subtitle: 'Dari organisme uniseluler hingga jaringan, organ, dan sistem organ tubuh.',
+        bab: 'bab1',
+        babLabel: 'Bab 1 • Pengenalan Sel',
+        model: null,
+        color: 'teal',
+        html: 'IPA_Kelas8_Spesialisasi_Sel.html',
+        epub: 'IPA_Kelas8_Spesialisasi_Sel.epub',
+        sizeHtml: '11,5 MB',
+        sizeEpub: '8,1 MB'
+      },
+
+      // Bab 2: Struktur dan Fungsi Tubuh Makhluk Hidup
+      {
+        title: 'Makanan dan Sistem Pencernaan',
+        subtitle: 'Dari nutrien, uji zat makanan, saluran pencernaan hingga energi sel.',
+        bab: 'bab2',
+        babLabel: 'Bab 2 • Sistem Tubuh',
+        model: null,
+        color: 'amber',
+        html: 'IPA_Kelas8_Makanan_dan_Sistem_Pencernaan.html',
+        epub: 'IPA_Kelas8_Makanan_dan_Sistem_Pencernaan.epub',
+        sizeHtml: '7,2 MB',
+        sizeEpub: '5,3 MB'
+      },
+      {
+        title: 'Sistem Peredaran Darah',
+        subtitle: 'Pompa jantung, pembuluh darah, komponen darah, dan sirkuit peredaran darah ganda.',
+        bab: 'bab2',
+        babLabel: 'Bab 2 • Sistem Tubuh',
+        model: null,
+        color: 'blue',
+        html: 'IPA_Kelas8_Sistem_Peredaran_Darah.html',
+        epub: 'IPA_Kelas8_Sistem_Peredaran_Darah.epub',
+        sizeHtml: '6,3 MB',
+        sizeEpub: '4,6 MB'
+      },
+      {
+        title: 'Sistem Pernapasan Manusia',
+        subtitle: 'Dari tarikan napas, mekanisme inspirasi–ekspirasi hingga pertukaran gas di alveolus.',
+        bab: 'bab2',
+        babLabel: 'Bab 2 • Sistem Tubuh',
+        model: null,
+        color: 'orange',
+        html: 'IPA_Kelas8_Sistem_Pernapasan_Jingga.html',
+        epub: 'IPA_Kelas8_Sistem_Pernapasan_Jingga.epub',
+        sizeHtml: '6,5 MB',
+        sizeEpub: '4,7 MB'
+      },
+      {
+        title: 'Sistem Ekskresi Manusia',
+        subtitle: 'Ginjal, kulit, paru-paru, hati, homeostasis, dan tim pembersih tubuh.',
+        bab: 'bab2',
+        babLabel: 'Bab 2 • Sistem Tubuh',
+        model: null,
+        color: 'teal',
+        html: 'IPA_Kelas8_Sistem_Ekskresi.html',
+        epub: 'IPA_Kelas8_Sistem_Ekskresi.epub',
+        sizeHtml: '7,1 MB',
+        sizeEpub: '5,2 MB'
+      },
+
+      // Bab 3: Usaha, Energi, dan Pesawat Sederhana
+      {
+        title: 'Usaha dan Daya',
+        subtitle: 'Konsep gaya, perpindahan, rumus usaha, dan kecepatan kerja dalam keseharian.',
+        bab: 'bab3',
+        babLabel: 'Bab 3 • Usaha & Energi',
+        model: null,
+        color: 'blue',
+        html: 'IPA_Kelas8_Usaha_dan_Daya.html',
+        epub: 'IPA_Kelas8_Usaha_dan_Daya.epub',
+        sizeHtml: '7,1 MB',
+        sizeEpub: '5,2 MB'
+      },
+      {
+        title: 'Usaha, Daya, dan Energi Mekanik',
+        subtitle: 'Energi kinetik, energi potensial, kecepatan, ketinggian, dan kekekalan energi.',
+        bab: 'bab3',
+        babLabel: 'Bab 3 • Usaha & Energi',
+        model: null,
+        color: 'indigo',
+        html: 'IPA_Kelas8_Usaha_Daya_Energi.html',
+        epub: 'IPA_Kelas8_Usaha_Daya_Energi.epub',
+        sizeHtml: '6,9 MB',
+        sizeEpub: '5,1 MB'
+      },
+      {
+        title: 'Pesawat Sederhana',
+        subtitle: 'Tuas, katrol, bidang miring, roda berporos, dan keuntungan mekanis.',
+        bab: 'bab3',
+        babLabel: 'Bab 3 • Usaha & Energi',
+        model: null,
+        color: 'violet',
+        html: 'IPA_Kelas8_Pesawat_Sederhana.html',
+        epub: 'IPA_Kelas8_Pesawat_Sederhana.epub',
+        sizeHtml: '6,5 MB',
+        sizeEpub: '4,8 MB'
+      },
+
+      // Bab 4: Getaran, Gelombang, dan Cahaya
+      {
+        title: 'Getaran',
+        subtitle: 'Mekanika osilasi bandul & pegas, periode, frekuensi, suara, dan mesin.',
+        bab: 'bab4',
+        babLabel: 'Bab 4 • Getaran & Cahaya',
+        model: null,
+        color: 'cyan',
+        html: 'IPA_Kelas8_Getaran.html',
+        epub: 'IPA_Kelas8_Getaran.epub',
+        sizeHtml: '10,8 MB',
+        sizeEpub: '7,7 MB'
+      },
+      {
+        title: 'Gelombang',
+        subtitle: 'Perambatan energi transversal & longitudinal, bunyi, dan cahaya kosmik.',
+        bab: 'bab4',
+        babLabel: 'Bab 4 • Getaran & Cahaya',
+        model: null,
+        color: 'blue',
+        html: 'IPA_Kelas8_Gelombang.html',
+        epub: 'IPA_Kelas8_Gelombang.epub',
+        sizeHtml: '13,0 MB',
+        sizeEpub: '9,2 MB'
+      },
+      {
+        title: 'Cahaya dan Alat Optik',
+        subtitle: 'Pemantulan, pembiasan cahaya, cermin, lensa, mata, hingga teleskop.',
+        bab: 'bab4',
+        babLabel: 'Bab 4 • Getaran & Cahaya',
+        model: null,
+        color: 'indigo',
+        html: 'IPA_Kelas8_Cahaya_Optik.html',
+        epub: 'IPA_Kelas8_Cahaya_Optik.epub',
+        sizeHtml: '12,5 MB',
+        sizeEpub: '8,8 MB'
+      },
+
+      // Bab 5: Unsur, Senyawa, dan Campuran
+      {
+        title: 'Unsur',
+        subtitle: 'Balok penyusun semesta, sifat logam/nonlogam, hingga tabel periodik.',
+        bab: 'bab5',
+        babLabel: 'Bab 5 • Zat & Campuran',
+        model: null,
+        color: 'purple',
+        html: 'IPA_Kelas8_Unsur.html',
+        epub: 'IPA_Kelas8_Unsur.epub',
+        sizeHtml: '6,6 MB',
+        sizeEpub: '4,8 MB'
+      },
+      {
+        title: 'Senyawa',
+        subtitle: 'Ikatan kimia, pembentukan sifat baru, dan perannya dalam kehidupan sehari-hari.',
+        bab: 'bab5',
+        babLabel: 'Bab 5 • Zat & Campuran',
+        model: null,
+        color: 'pink',
+        html: 'IPA_Kelas8_Senyawa.html',
+        epub: 'IPA_Kelas8_Senyawa.epub',
+        sizeHtml: '9,7 MB',
+        sizeEpub: '6,8 MB'
+      },
+      {
+        title: 'Campuran',
+        subtitle: 'Larutan, koloid, suspensi, serta metode pemisahan campuran di laboratorium.',
+        bab: 'bab5',
+        babLabel: 'Bab 5 • Zat & Campuran',
+        model: null,
+        color: 'violet',
+        html: 'IPA_Kelas8_Campuran.html',
+        epub: 'IPA_Kelas8_Campuran.epub',
+        sizeHtml: '6,9 MB',
+        sizeEpub: '5,1 MB'
+      },
+
+      // Bab 6: Struktur Bumi dan Perkembangannya
+      {
+        title: 'Struktur Bumi dan Perkembangannya',
+        subtitle: 'Lapisan kerak, mantel, inti Bumi hingga pergerakan lempeng tektonik.',
+        bab: 'bab6',
+        babLabel: 'Bab 6 • Struktur Bumi',
+        model: null,
+        color: 'amber',
+        html: 'IPA_Kelas8_Struktur_Bumi.html',
+        epub: 'IPA_Kelas8_Struktur_Bumi.epub',
+        sizeHtml: '10,5 MB',
+        sizeEpub: '7,8 MB'
+      },
+      {
+        title: 'Lempeng Tektonik',
+        subtitle: 'Bumi yang terus bergerak: batas divergen, konvergen, dan transform.',
+        bab: 'bab6',
+        babLabel: 'Bab 6 • Struktur Bumi',
+        model: null,
+        color: 'orange',
+        html: 'IPA_Kelas8_Lempeng_Tektonik.html',
+        epub: 'IPA_Kelas8_Lempeng_Tektonik.epub',
+        sizeHtml: '6,2 MB',
+        sizeEpub: '4,6 MB'
+      },
+      {
+        title: 'Gempa Bumi',
+        subtitle: 'Anatomi bawah tanah, gelombang seismik, skala magnitudo, dan mitigasi bencana.',
+        bab: 'bab6',
+        babLabel: 'Bab 6 • Struktur Bumi',
+        model: null,
+        color: 'rose',
+        html: 'IPA_Kelas8_Gempa_Bumi.html',
+        epub: 'IPA_Kelas8_Gempa_Bumi.epub',
+        sizeHtml: '9,7 MB',
+        sizeEpub: '6,9 MB'
+      },
+      {
+        title: 'Gunung Berapi',
+        subtitle: 'Aktivitas magma, keterkaitan dengan lempeng tektonik, dan kesiapsiagaan bencana.',
+        bab: 'bab6',
+        babLabel: 'Bab 6 • Struktur Bumi',
+        model: null,
+        color: 'orange',
+        html: 'IPA_Kelas8_Gunung_Berapi.html',
+        epub: 'IPA_Kelas8_Gunung_Berapi.epub',
+        sizeHtml: '6,2 MB',
+        sizeEpub: '4,6 MB'
+      }
+    ];
+
+    const COLOR_MAP = {
+      emerald: { bar: 'bg-emerald-500', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', btn: 'bg-emerald-600 hover:bg-emerald-700' },
+      teal:    { bar: 'bg-teal-500',    badge: 'bg-teal-50 text-teal-700 border-teal-200',       btn: 'bg-teal-600 hover:bg-teal-700' },
+      blue:    { bar: 'bg-blue-500',    badge: 'bg-blue-50 text-blue-700 border-blue-200',       btn: 'bg-blue-600 hover:bg-blue-700' },
+      indigo:  { bar: 'bg-indigo-500',  badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', btn: 'bg-indigo-600 hover:bg-indigo-700' },
+      cyan:    { bar: 'bg-cyan-500',    badge: 'bg-cyan-50 text-cyan-700 border-cyan-200',       btn: 'bg-cyan-600 hover:bg-cyan-700' },
+      violet:  { bar: 'bg-violet-500',  badge: 'bg-violet-50 text-violet-700 border-violet-200', btn: 'bg-violet-600 hover:bg-violet-700' },
+      purple:  { bar: 'bg-purple-500',  badge: 'bg-purple-50 text-purple-700 border-purple-200', btn: 'bg-purple-600 hover:bg-purple-700' },
+      pink:    { bar: 'bg-pink-500',    badge: 'bg-pink-50 text-pink-700 border-pink-200',       btn: 'bg-pink-600 hover:bg-pink-700' },
+      rose:    { bar: 'bg-rose-500',    badge: 'bg-rose-50 text-rose-700 border-rose-200',       btn: 'bg-rose-600 hover:bg-rose-700' },
+      orange:  { bar: 'bg-orange-500',  badge: 'bg-orange-50 text-orange-700 border-orange-200', btn: 'bg-orange-600 hover:bg-orange-700' },
+      amber:   { bar: 'bg-amber-500',   badge: 'bg-amber-50 text-amber-700 border-amber-200',    btn: 'bg-amber-600 hover:bg-amber-700' }
+    };
+
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    const filterBar = document.getElementById('filter-bar');
+    const grid = document.getElementById('module-grid');
+    const emptyState = document.getElementById('empty-state');
+    const resultLabel = document.getElementById('result-label');
+    const searchInput = document.getElementById('search-input');
+    const resetBtn = document.getElementById('reset-btn');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+
+    document.getElementById('total-count').textContent = MODULES.length;
+
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    function getModuleUrl(filename) {
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        const base = window.location.href.split('?')[0].split('#')[0].replace(/\/[^/]*$/, '/');
+        return base + filename;
+      }
+      return filename;
+    }
+
+    function copyLink(filename, title) {
+      const url = getModuleUrl(filename);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast('Tautan LMS disalin: ' + title);
+        }).catch(() => fallbackCopy(url, title));
+      } else {
+        fallbackCopy(url, title);
+      }
+    }
+
+    function fallbackCopy(text, title) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Tautan LMS disalin: ' + title);
+      } catch (e) {
+        showToast('Tautan: ' + text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderFilters() {
+      filterBar.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = activeCategory === cat.id;
+        btn.className = isActive
+          ? 'shrink-0 rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition'
+          : 'shrink-0 rounded-full bg-slate-100 px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200 transition';
+        btn.textContent = cat.label;
+        btn.onclick = () => {
+          activeCategory = cat.id;
+          renderFilters();
+          renderModules();
+        };
+        filterBar.appendChild(btn);
+      });
+    }
+
+    function renderModules() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = MODULES.filter(m => {
+        const matchCat =
+          activeCategory === 'all' ||
+          (activeCategory === 'model' ? Boolean(m.model) : m.bab === activeCategory);
+        const matchQ =
+          !q ||
+          m.title.toLowerCase().includes(q) ||
+          m.subtitle.toLowerCase().includes(q) ||
+          m.babLabel.toLowerCase().includes(q) ||
+          (m.model && m.model.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+
+      resetBtn.classList.toggle('hidden', activeCategory === 'all' && !q);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        resultLabel.textContent = '0 modul ditemukan';
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      const catObj = CATEGORIES.find(c => c.id === activeCategory);
+      resultLabel.textContent = `Menampilkan ${filtered.length} modul${activeCategory !== 'all' ? ' — ' + catObj.label : ''}`;
+
+      grid.innerHTML = filtered.map(m => {
+        const c = COLOR_MAP[m.color] || COLOR_MAP.emerald;
+        const modelBadge = m.model
+          ? `<span class="inline-flex items-center rounded-md bg-slate-900 px-2 py-0.5 text-[11px] font-bold text-white">${m.model}</span>`
+          : '';
+        return `
+          <article class="card-hover flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <div class="h-1.5 w-full ${c.bar}"></div>
+            <div class="flex flex-1 flex-col p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${c.badge}">
+                  ${m.babLabel}
+                </span>
+                ${modelBadge}
+              </div>
+
+              <h3 class="mt-3 text-base font-extrabold leading-snug text-slate-900">${m.title}</h3>
+              <p class="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600">${m.subtitle}</p>
+
+              <div class="mt-4 flex items-center gap-3 text-[11px] font-medium text-slate-500 border-t border-slate-100 pt-3">
+                <span>Web: <strong class="text-slate-700">${m.sizeHtml}</strong></span>
+                <span>&bull;</span>
+                <span>ePUB 3: <strong class="text-slate-700">${m.sizeEpub}</strong></span>
+              </div>
+
+              <div class="mt-3 flex flex-col gap-2">
+                <a
+                  href="./${m.html}"
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex w-full items-center justify-center rounded-xl px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition ${c.btn}"
+                >
+                  Buka Materi Web
+                </a>
+                <div class="grid grid-cols-2 gap-2">
+                  <a
+                    href="./${m.epub}"
+                    download
+                    class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition"
+                  >
+                    Unduh ePUB 3
+                  </a>
+                  <button
+                    type="button"
+                    onclick='copyLink(${JSON.stringify(m.html)}, ${JSON.stringify(m.title)})'
+                    class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+                  >
+                    Salin Link LMS
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderModules();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      activeCategory = 'all';
+      searchQuery = '';
+      searchInput.value = '';
+      renderFilters();
+      renderModules();
+    });
+
+    renderFilters();
+    renderModules();
+  </script>
+</body>
+</html>
