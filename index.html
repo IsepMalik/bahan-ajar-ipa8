@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Bahan Ajar Digital IPA Kelas VIII — SMP Negeri 3 Bandung</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .card-hover { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -8px rgba(15, 23, 42, .12); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased flex flex-col">
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl">
+    <span id="toast-msg">Tautan disalin</span>
+  </div>
+
+  <!-- Header -->
+  <header class="border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-30">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-sm font-extrabold text-sm">
+          IPA
+        </div>
+        <div>
+          <h1 class="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">Portal Bahan Ajar Digital IPA Kelas VIII</h1>
+          <p class="text-xs text-slate-500">SMP Negeri 3 Bandung &bull; Penyusun: <span class="font-semibold text-slate-700">Isep Abdul Malik</span></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-semibold">
+        <span class="rounded-full bg-emerald-50 px-3 py-1.5 text-emerald-700 border border-emerald-200">
+          <span id="total-count">22</span> Modul Siap Pakai
+        </span>
+        <span class="hidden sm:inline-flex rounded-full bg-slate-100 px-3 py-1.5 text-slate-600 border border-slate-200">
+          HTML Interaktif
+        </span>
+        <button
+          id="admin-toggle-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-100 transition"
+        >
+          <span id="admin-status-dot" class="h-2 w-2 rounded-full bg-slate-400"></span>
+          <span id="admin-toggle-label">Login Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="bg-gradient-to-br from-emerald-700 via-teal-700 to-cyan-800 text-white">
+    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-emerald-50 ring-1 ring-white/25">
+            Kurikulum Merdeka &bull; Fase D (Kelas 8-1 s.d. 8-9)
+          </span>
+          <h2 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
+            Pusat Modul Digital, Simulasi &amp; Asesmen IPA Kelas VIII
+          </h2>
+          <p class="mt-2 text-sm text-emerald-50/90 leading-relaxed">
+            Pilih bab atau cari topik materi di bawah. Setiap modul tersedia dalam format <strong>Web Interaktif (HTML)</strong> yang siap dibuka langsung melalui browser maupun disematkan ke LMS.
+          </p>
+        </div>
+
+        <!-- Author Card -->
+        <div class="shrink-0 rounded-2xl bg-white/10 p-4 backdrop-blur-sm ring-1 ring-white/20 text-sm">
+          <div class="text-xs uppercase tracking-wider text-emerald-100 font-semibold">Penyusun</div>
+          <div class="mt-0.5 text-base font-bold text-white">Isep Abdul Malik</div>
+          <div class="text-xs text-emerald-100">SMP Negeri 3 Bandung</div>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div class="relative flex-1">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Cari topik materi (misal: mikroskop, pencernaan, gempa, gelombang, PjBL)..."
+            class="w-full rounded-xl border-0 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-300"
+          />
+        </div>
+        <button
+          id="reset-btn"
+          type="button"
+          class="hidden rounded-xl bg-white/15 px-4 py-3 text-sm font-semibold text-white ring-1 ring-white/25 hover:bg-white/25 transition sm:w-auto"
+        >
+          Reset Filter
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Pills -->
+  <nav class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto no-scrollbar px-4 py-3 sm:px-6" id="filter-bar">
+      <!-- Populated by JS -->
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+    <!-- Admin Toolbar (visible only when logged in as Admin) -->
+    <div id="admin-toolbar" class="mb-6 hidden rounded-2xl border border-amber-300 bg-amber-50 p-4 shadow-sm">
+      <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="rounded-md bg-amber-500 px-2 py-0.5 text-[11px] font-bold text-white">MODE ADMIN</span>
+            <p class="text-sm font-bold text-amber-950">Kelola Daftar Modul &amp; Tautan HTML</p>
+          </div>
+          <p class="mt-1 text-xs text-amber-900/80">
+            Perubahan langsung tersimpan di browser ini. Untuk menerapkan perubahan secara permanen bagi semua siswa di Netlify/GitHub Pages, klik <strong>Unduh HTML Portal</strong> lalu ganti file <code class="rounded bg-amber-100 px-1 py-0.5">index.html</code>.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btn-add-module"
+            type="button"
+            class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 transition"
+          >
+            + Tambah Modul HTML
+          </button>
+          <button
+            id="btn-export-html"
+            type="button"
+            class="inline-flex items-center justify-center rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-slate-800 transition"
+          >
+            Unduh HTML Portal
+          </button>
+          <button
+            id="btn-change-pass"
+            type="button"
+            class="inline-flex items-center justify-center rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs font-semibold text-amber-900 hover:bg-amber-100 transition"
+          >
+            Ubah Sandi
+          </button>
+          <button
+            id="btn-reset-default"
+            type="button"
+            class="inline-flex items-center justify-center rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50 transition"
+          >
+            Reset Bawaan
+          </button>
+          <button
+            id="btn-logout-admin"
+            type="button"
+            class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition"
+          >
+            Keluar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+      <p id="result-label" class="text-sm font-semibold text-slate-600">Menampilkan semua modul</p>
+      <p class="text-xs text-slate-500">Tip: Klik <strong>Salin Link LMS</strong> untuk menyematkan tautan modul langsung ke LMS.</p>
+    </div>
+
+    <div id="module-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- Populated by JS -->
+    </div>
+
+    <div id="empty-state" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
+      <p class="text-base font-bold text-slate-700">Modul tidak ditemukan</p>
+      <p class="mt-1 text-sm text-slate-500">Coba kata kunci lain atau pilih kategori <strong>Semua Bab</strong>.</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-6">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-center text-xs text-slate-500 sm:flex-row sm:px-6 sm:text-left">
+      <p>
+        &copy; 2026 <strong class="text-slate-700">Portal Bahan Ajar Digital IPA Kelas VIII</strong> &bull;
+        Penyusun: <strong class="text-slate-700">Isep Abdul Malik</strong> &bull;
+        <strong class="text-slate-700">SMP Negeri 3 Bandung</strong>
+      </p>
+      <p>Ubah nama file ini menjadi <code class="rounded bg-slate-100 px-1.5 py-0.5 text-slate-700">index.html</code> saat diunggah ke GitHub Pages atau Netlify bersama file modul.</p>
+    </div>
+  </footer>
+
+  <!-- Modal: Login Admin -->
+  <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900">Login Admin Portal</h3>
+      <p class="mt-1 text-xs text-slate-500">Masukkan kata sandi admin untuk menambah, mengedit tautan, atau menghapus modul HTML.</p>
+      <form id="login-form" class="mt-4 space-y-3">
+        <div>
+          <label for="admin-password-input" class="block text-xs font-semibold text-slate-700 mb-1">Kata Sandi Admin</label>
+          <input
+            id="admin-password-input"
+            type="password"
+            required
+            placeholder="Masukkan kata sandi"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
+          />
+          <p id="login-error" class="mt-1.5 hidden text-xs font-semibold text-rose-600">Kata sandi tidak sesuai.</p>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            onclick="closeModal('login-modal')"
+            class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700 transition"
+          >
+            Masuk
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Module -->
+  <div id="module-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl border border-slate-200">
+      <h3 id="module-modal-title" class="text-lg font-extrabold text-slate-900">Tambah Modul HTML</h3>
+      <p class="mt-1 text-xs text-slate-500">Isi detail modul dan nama file HTML lokal (contoh: <code class="bg-slate-100 px-1 rounded">IPA_Kelas8_Baru.html</code>) atau URL lengkap (<code class="bg-slate-100 px-1 rounded">https://...</code>).</p>
+
+      <form id="module-form" class="mt-4 space-y-3">
+        <input id="edit-index" type="hidden" value="-1" />
+
+        <div>
+          <label for="f-title" class="block text-xs font-semibold text-slate-700 mb-1">Judul Modul *</label>
+          <input id="f-title" type="text" required placeholder="Contoh: Ekologi dan Keanekaragaman Hayati" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200" />
+        </div>
+
+        <div>
+          <label for="f-subtitle" class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi Singkat *</label>
+          <textarea id="f-subtitle" rows="2" required placeholder="Ringkasan materi dan fitur simulasi/asesmen di dalam modul" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label for="f-bab" class="block text-xs font-semibold text-slate-700 mb-1">Kategori / Bab *</label>
+            <select id="f-bab" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200">
+              <option value="bab1">Bab 1: Sel</option>
+              <option value="bab2">Bab 2: Sistem Tubuh</option>
+              <option value="bab3">Bab 3: Usaha &amp; Energi</option>
+              <option value="bab4">Bab 4: Getaran &amp; Cahaya</option>
+              <option value="bab5">Bab 5: Zat &amp; Campuran</option>
+              <option value="bab6">Bab 6: Struktur Bumi</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-bab-label" class="block text-xs font-semibold text-slate-700 mb-1">Label Bab (pada kartu)</label>
+            <input id="f-bab-label" type="text" placeholder="Contoh: Bab 1 • Pengenalan Sel" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200" />
+          </div>
+        </div>
+
+        <div>
+          <label for="f-html" class="block text-xs font-semibold text-slate-700 mb-1">Nama File HTML / Link URL *</label>
+          <input id="f-html" type="text" required placeholder="IPA_Kelas8_NamaFile.html atau https://..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200" />
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div>
+            <label for="f-model" class="block text-xs font-semibold text-slate-700 mb-1">Model Belajar</label>
+            <input id="f-model" type="text" placeholder="Opsional: PBL / PjBL" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200" />
+          </div>
+          <div>
+            <label for="f-color" class="block text-xs font-semibold text-slate-700 mb-1">Warna Kartu</label>
+            <select id="f-color" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200">
+              <option value="emerald">Hijau (Emerald)</option>
+              <option value="teal">Teal</option>
+              <option value="blue">Biru</option>
+              <option value="indigo">Indigo</option>
+              <option value="cyan">Cyan</option>
+              <option value="violet">Violet</option>
+              <option value="purple">Ungu</option>
+              <option value="pink">Merah Muda</option>
+              <option value="rose">Merah (Rose)</option>
+              <option value="orange">Jingga</option>
+              <option value="amber">Kuning (Amber)</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-size" class="block text-xs font-semibold text-slate-700 mb-1">Ukuran File</label>
+            <input id="f-size" type="text" placeholder="Contoh: 5,2 MB" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+          <button
+            type="button"
+            onclick="closeModal('module-modal')"
+            class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700 transition"
+          >
+            Simpan Modul
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Change Password -->
+  <div id="pass-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900">Ubah Kata Sandi Admin</h3>
+      <p class="mt-1 text-xs text-slate-500">Kata sandi baru disimpan di browser ini (dan ikut tertanam saat Anda menekan <strong>Unduh HTML Portal</strong>).</p>
+      <form id="pass-form" class="mt-4 space-y-3">
+        <div>
+          <label for="new-pass-input" class="block text-xs font-semibold text-slate-700 mb-1">Kata Sandi Baru</label>
+          <input id="new-pass-input" type="password" minlength="4" required placeholder="Minimal 4 karakter" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200" />
+        </div>
+        <div>
+          <label for="confirm-pass-input" class="block text-xs font-semibold text-slate-700 mb-1">Ulangi Kata Sandi Baru</label>
+          <input id="confirm-pass-input" type="password" minlength="4" required placeholder="Ketik ulang kata sandi" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200" />
+          <p id="pass-error" class="mt-1.5 hidden text-xs font-semibold text-rose-600">Konfirmasi kata sandi tidak cocok.</p>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            onclick="closeModal('pass-modal')"
+            class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800 transition"
+          >
+            Simpan Sandi
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      { id: 'all', label: 'Semua Bab', defaultLabel: 'Bab 1 • Pengenalan Sel' },
+      { id: 'model', label: 'Model PBL / PjBL', defaultLabel: 'Model Pembelajaran' },
+      { id: 'bab1', label: 'Bab 1: Sel', defaultLabel: 'Bab 1 • Pengenalan Sel' },
+      { id: 'bab2', label: 'Bab 2: Sistem Tubuh', defaultLabel: 'Bab 2 • Sistem Tubuh' },
+      { id: 'bab3', label: 'Bab 3: Usaha & Energi', defaultLabel: 'Bab 3 • Usaha & Energi' },
+      { id: 'bab4', label: 'Bab 4: Getaran & Cahaya', defaultLabel: 'Bab 4 • Getaran & Cahaya' },
+      { id: 'bab5', label: 'Bab 5: Zat & Campuran', defaultLabel: 'Bab 5 • Zat & Campuran' },
+      { id: 'bab6', label: 'Bab 6: Struktur Bumi', defaultLabel: 'Bab 6 • Struktur Bumi' }
+    ];
+
+    /*__PORTAL_CONFIG_START__*/
+    const DEFAULT_MODULES = [
+      // Bab 1: Pengenalan Sel
+      {
+        title: 'Sel dan Mikroskop (Model PjBL)',
+        subtitle: 'Investigasi Dunia Mikroskopis berbasis proyek dengan tema hijau, audio, komik, dan simulasi.',
+        bab: 'bab1',
+        babLabel: 'Bab 1 • Pengenalan Sel',
+        model: 'PjBL',
+        color: 'emerald',
+        html: 'IPA_Kelas8_Sel_dan_Mikroskop_PjBL_Hijau.html',
+        sizeHtml: '5,2 MB'
+      },
+      {
+        title: 'Sel dan Mikroskop (Model PBL)',
+        subtitle: 'Investigasi Dunia Mikroskopis berbasis masalah dengan laboratorium virtual mikroskop & organel sel.',
+        bab: 'bab1',
+        babLabel: 'Bab 1 • Pengenalan Sel',
+        model: 'PBL',
+        color: 'rose',
+        html: 'IPA_Kelas8_Sel_dan_Mikroskop_PBL.html',
+        sizeHtml: '0,6 MB'
+      },
+      {
+        title: 'Sel dan Mikroskop',
+        subtitle: 'Menjelajahi unit terkecil kehidupan, bagian mikroskop, dan cara pengamatan preparat.',
+        bab: 'bab1',
+        babLabel: 'Bab 1 • Pengenalan Sel',
+        model: null,
+        color: 'emerald',
+        html: 'IPA_Kelas8_Sel_dan_Mikroskop.html',
+        sizeHtml: '6,3 MB'
+      },
+      {
+        title: 'Sel Hewan dan Sel Tumbuhan',
+        subtitle: 'Arsitektur mikroskopis kehidupan serta perbandingan organel sel hewan dan tumbuhan.',
+        bab: 'bab1',
+        babLabel: 'Bab 1 • Pengenalan Sel',
+        model: null,
+        color: 'emerald',
+        html: 'IPA_Kelas8_Sel_Hewan_Tumbuhan.html',
+        sizeHtml: '6,3 MB'
+      },
+      {
+        title: 'Spesialisasi Sel',
+        subtitle: 'Dari organisme uniseluler hingga jaringan, organ, dan sistem organ tubuh.',
+        bab: 'bab1',
+        babLabel: 'Bab 1 • Pengenalan Sel',
+        model: null,
+        color: 'teal',
+        html: 'IPA_Kelas8_Spesialisasi_Sel.html',
+        sizeHtml: '11,5 MB'
+      },
+
+      // Bab 2: Struktur dan Fungsi Tubuh Makhluk Hidup
+      {
+        title: 'Makanan dan Sistem Pencernaan',
+        subtitle: 'Dari nutrien, uji zat makanan, saluran pencernaan hingga energi sel.',
+        bab: 'bab2',
+        babLabel: 'Bab 2 • Sistem Tubuh',
+        model: null,
+        color: 'amber',
+        html: 'IPA_Kelas8_Makanan_dan_Sistem_Pencernaan.html',
+        sizeHtml: '7,2 MB'
+      },
+      {
+        title: 'Sistem Peredaran Darah',
+        subtitle: 'Pompa jantung, pembuluh darah, komponen darah, dan sirkuit peredaran darah ganda.',
+        bab: 'bab2',
+        babLabel: 'Bab 2 • Sistem Tubuh',
+        model: null,
+        color: 'blue',
+        html: 'IPA_Kelas8_Sistem_Peredaran_Darah.html',
+        sizeHtml: '6,3 MB'
+      },
+      {
+        title: 'Sistem Pernapasan Manusia',
+        subtitle: 'Dari tarikan napas, mekanisme inspirasi–ekspirasi hingga pertukaran gas di alveolus.',
+        bab: 'bab2',
+        babLabel: 'Bab 2 • Sistem Tubuh',
+        model: null,
+        color: 'orange',
+        html: 'IPA_Kelas8_Sistem_Pernapasan_Jingga.html',
+        sizeHtml: '6,5 MB'
+      },
+      {
+        title: 'Sistem Ekskresi Manusia',
+        subtitle: 'Ginjal, kulit, paru-paru, hati, homeostasis, dan tim pembersih tubuh.',
+        bab: 'bab2',
+        babLabel: 'Bab 2 • Sistem Tubuh',
+        model: null,
+        color: 'teal',
+        html: 'IPA_Kelas8_Sistem_Ekskresi.html',
+        sizeHtml: '7,1 MB'
+      },
+
+      // Bab 3: Usaha, Energi, dan Pesawat Sederhana
+      {
+        title: 'Usaha dan Daya',
+        subtitle: 'Konsep gaya, perpindahan, rumus usaha, dan kecepatan kerja dalam keseharian.',
+        bab: 'bab3',
+        babLabel: 'Bab 3 • Usaha & Energi',
+        model: null,
+        color: 'blue',
+        html: 'IPA_Kelas8_Usaha_dan_Daya.html',
+        sizeHtml: '7,1 MB'
+      },
+      {
+        title: 'Usaha, Daya, dan Energi Mekanik',
+        subtitle: 'Energi kinetik, energi potensial, kecepatan, ketinggian, dan kekekalan energi.',
+        bab: 'bab3',
+        babLabel: 'Bab 3 • Usaha & Energi',
+        model: null,
+        color: 'indigo',
+        html: 'IPA_Kelas8_Usaha_Daya_Energi.html',
+        sizeHtml: '6,9 MB'
+      },
+      {
+        title: 'Pesawat Sederhana',
+        subtitle: 'Tuas, katrol, bidang miring, roda berporos, dan keuntungan mekanis.',
+        bab: 'bab3',
+        babLabel: 'Bab 3 • Usaha & Energi',
+        model: null,
+        color: 'violet',
+        html: 'IPA_Kelas8_Pesawat_Sederhana.html',
+        sizeHtml: '6,5 MB'
+      },
+
+      // Bab 4: Getaran, Gelombang, dan Cahaya
+      {
+        title: 'Getaran',
+        subtitle: 'Mekanika osilasi bandul & pegas, periode, frekuensi, suara, dan mesin.',
+        bab: 'bab4',
+        babLabel: 'Bab 4 • Getaran & Cahaya',
+        model: null,
+        color: 'cyan',
+        html: 'IPA_Kelas8_Getaran.html',
+        sizeHtml: '10,8 MB'
+      },
+      {
+        title: 'Gelombang',
+        subtitle: 'Perambatan energi transversal & longitudinal, bunyi, dan cahaya kosmik.',
+        bab: 'bab4',
+        babLabel: 'Bab 4 • Getaran & Cahaya',
+        model: null,
+        color: 'blue',
+        html: 'IPA_Kelas8_Gelombang.html',
+        sizeHtml: '13,0 MB'
+      },
+      {
+        title: 'Cahaya dan Alat Optik',
+        subtitle: 'Pemantulan, pembiasan cahaya, cermin, lensa, mata, hingga teleskop.',
+        bab: 'bab4',
+        babLabel: 'Bab 4 • Getaran & Cahaya',
+        model: null,
+        color: 'indigo',
+        html: 'IPA_Kelas8_Cahaya_Optik.html',
+        sizeHtml: '12,5 MB'
+      },
+
+      // Bab 5: Unsur, Senyawa, dan Campuran
+      {
+        title: 'Unsur',
+        subtitle: 'Balok penyusun semesta, sifat logam/nonlogam, hingga tabel periodik.',
+        bab: 'bab5',
+        babLabel: 'Bab 5 • Zat & Campuran',
+        model: null,
+        color: 'purple',
+        html: 'IPA_Kelas8_Unsur.html',
+        sizeHtml: '6,6 MB'
+      },
+      {
+        title: 'Senyawa',
+        subtitle: 'Ikatan kimia, pembentukan sifat baru, dan perannya dalam kehidupan sehari-hari.',
+        bab: 'bab5',
+        babLabel: 'Bab 5 • Zat & Campuran',
+        model: null,
+        color: 'pink',
+        html: 'IPA_Kelas8_Senyawa.html',
+        sizeHtml: '9,7 MB'
+      },
+      {
+        title: 'Campuran',
+        subtitle: 'Larutan, koloid, suspensi, serta metode pemisahan campuran di laboratorium.',
+        bab: 'bab5',
+        babLabel: 'Bab 5 • Zat & Campuran',
+        model: null,
+        color: 'violet',
+        html: 'IPA_Kelas8_Campuran.html',
+        sizeHtml: '6,9 MB'
+      },
+
+      // Bab 6: Struktur Bumi dan Perkembangannya
+      {
+        title: 'Struktur Bumi dan Perkembangannya',
+        subtitle: 'Lapisan kerak, mantel, inti Bumi hingga pergerakan lempeng tektonik.',
+        bab: 'bab6',
+        babLabel: 'Bab 6 • Struktur Bumi',
+        model: null,
+        color: 'amber',
+        html: 'IPA_Kelas8_Struktur_Bumi.html',
+        sizeHtml: '10,5 MB'
+      },
+      {
+        title: 'Lempeng Tektonik',
+        subtitle: 'Bumi yang terus bergerak: batas divergen, konvergen, dan transform.',
+        bab: 'bab6',
+        babLabel: 'Bab 6 • Struktur Bumi',
+        model: null,
+        color: 'orange',
+        html: 'IPA_Kelas8_Lempeng_Tektonik.html',
+        sizeHtml: '6,2 MB'
+      },
+      {
+        title: 'Gempa Bumi',
+        subtitle: 'Anatomi bawah tanah, gelombang seismik, skala magnitudo, dan mitigasi bencana.',
+        bab: 'bab6',
+        babLabel: 'Bab 6 • Struktur Bumi',
+        model: null,
+        color: 'rose',
+        html: 'IPA_Kelas8_Gempa_Bumi.html',
+        sizeHtml: '9,7 MB'
+      },
+      {
+        title: 'Gunung Berapi',
+        subtitle: 'Aktivitas magma, keterkaitan dengan lempeng tektonik, dan kesiapsiagaan bencana.',
+        bab: 'bab6',
+        babLabel: 'Bab 6 • Struktur Bumi',
+        model: null,
+        color: 'orange',
+        html: 'IPA_Kelas8_Gunung_Berapi.html',
+        sizeHtml: '6,2 MB'
+      }
+    ];
+    // Hash default untuk kata sandi awal: "smpn3bdg"
+    const EMBEDDED_ADMIN_HASH = 'b3df712fcb9190d530a1f4a86350e305b53a0a22c9d234df0edc21840c25b5f7';
+    /*__PORTAL_CONFIG_END__*/
+
+    const STORAGE_MODULES_KEY = 'portal_ipa8_modules_v2';
+    const STORAGE_PASS_HASH_KEY = 'portal_ipa8_admin_hash_v1';
+    const SESSION_ADMIN_KEY = 'portal_ipa8_is_admin_v1';
+
+    const COLOR_MAP = {
+      emerald: { bar: 'bg-emerald-500', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', btn: 'bg-emerald-600 hover:bg-emerald-700' },
+      teal:    { bar: 'bg-teal-500',    badge: 'bg-teal-50 text-teal-700 border-teal-200',       btn: 'bg-teal-600 hover:bg-teal-700' },
+      blue:    { bar: 'bg-blue-500',    badge: 'bg-blue-50 text-blue-700 border-blue-200',       btn: 'bg-blue-600 hover:bg-blue-700' },
+      indigo:  { bar: 'bg-indigo-500',  badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', btn: 'bg-indigo-600 hover:bg-indigo-700' },
+      cyan:    { bar: 'bg-cyan-500',    badge: 'bg-cyan-50 text-cyan-700 border-cyan-200',       btn: 'bg-cyan-600 hover:bg-cyan-700' },
+      violet:  { bar: 'bg-violet-500',  badge: 'bg-violet-50 text-violet-700 border-violet-200', btn: 'bg-violet-600 hover:bg-violet-700' },
+      purple:  { bar: 'bg-purple-500',  badge: 'bg-purple-50 text-purple-700 border-purple-200', btn: 'bg-purple-600 hover:bg-purple-700' },
+      pink:    { bar: 'bg-pink-500',    badge: 'bg-pink-50 text-pink-700 border-pink-200',       btn: 'bg-pink-600 hover:bg-pink-700' },
+      rose:    { bar: 'bg-rose-500',    badge: 'bg-rose-50 text-rose-700 border-rose-200',       btn: 'bg-rose-600 hover:bg-rose-700' },
+      orange:  { bar: 'bg-orange-500',  badge: 'bg-orange-50 text-orange-700 border-orange-200', btn: 'bg-orange-600 hover:bg-orange-700' },
+      amber:   { bar: 'bg-amber-500',   badge: 'bg-amber-50 text-amber-700 border-amber-200',    btn: 'bg-amber-600 hover:bg-amber-700' }
+    };
+
+    function simpleHash(str) {
+      let h1 = 0xdeadbeef ^ str.length;
+      let h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(14, '0');
+    }
+
+    async function hashPassword(password) {
+      if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+        const data = new TextEncoder().encode('ipa8-smpn3::' + password);
+        const buf = await window.crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      return 'fb_' + simpleHash('ipa8-smpn3::' + password);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function loadModules() {
+      try {
+        const raw = localStorage.getItem(STORAGE_MODULES_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_MODULES));
+    }
+
+    function saveModules() {
+      try {
+        localStorage.setItem(STORAGE_MODULES_KEY, JSON.stringify(MODULES));
+      } catch (e) {}
+      document.getElementById('total-count').textContent = MODULES.length;
+    }
+
+    function getActiveAdminHash() {
+      try {
+        const saved = localStorage.getItem(STORAGE_PASS_HASH_KEY);
+        if (saved) return saved;
+      } catch (e) {}
+      return EMBEDDED_ADMIN_HASH;
+    }
+
+    let MODULES = loadModules();
+    let isAdmin = false;
+    try {
+      isAdmin = sessionStorage.getItem(SESSION_ADMIN_KEY) === '1';
+    } catch (e) {}
+
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    const filterBar = document.getElementById('filter-bar');
+    const grid = document.getElementById('module-grid');
+    const emptyState = document.getElementById('empty-state');
+    const resultLabel = document.getElementById('result-label');
+    const searchInput = document.getElementById('search-input');
+    const resetBtn = document.getElementById('reset-btn');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+    const adminToolbar = document.getElementById('admin-toolbar');
+    const adminToggleBtn = document.getElementById('admin-toggle-btn');
+    const adminToggleLabel = document.getElementById('admin-toggle-label');
+    const adminStatusDot = document.getElementById('admin-status-dot');
+
+    document.getElementById('total-count').textContent = MODULES.length;
+
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function updateAdminUI() {
+      adminToolbar.classList.toggle('hidden', !isAdmin);
+      if (isAdmin) {
+        adminToggleLabel.textContent = 'Admin Aktif';
+        adminStatusDot.className = 'h-2 w-2 rounded-full bg-emerald-500';
+        adminToggleBtn.className = 'inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3 py-1.5 text-amber-900 hover:bg-amber-100 transition';
+      } else {
+        adminToggleLabel.textContent = 'Login Admin';
+        adminStatusDot.className = 'h-2 w-2 rounded-full bg-slate-400';
+        adminToggleBtn.className = 'inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-100 transition';
+      }
+      renderModules();
+    }
+
+    function getModuleHref(htmlPath) {
+      const val = String(htmlPath || '').trim();
+      if (/^https?:\/\//i.test(val) || val.startsWith('./') || val.startsWith('/')) {
+        return val;
+      }
+      return './' + val;
+    }
+
+    function getModuleUrl(filename) {
+      const val = String(filename || '').trim();
+      if (/^https?:\/\//i.test(val)) return val;
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        const base = window.location.href.split('?')[0].split('#')[0].replace(/\/[^/]*$/, '/');
+        return base + val.replace(/^\.\//, '');
+      }
+      return val;
+    }
+
+    function copyLink(filename, title) {
+      const url = getModuleUrl(filename);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast('Tautan LMS disalin: ' + title);
+        }).catch(() => fallbackCopy(url, title));
+      } else {
+        fallbackCopy(url, title);
+      }
+    }
+
+    function fallbackCopy(text, title) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Tautan LMS disalin: ' + title);
+      } catch (e) {
+        showToast('Tautan: ' + text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderFilters() {
+      filterBar.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = activeCategory === cat.id;
+        btn.className = isActive
+          ? 'shrink-0 rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition'
+          : 'shrink-0 rounded-full bg-slate-100 px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200 transition';
+        btn.textContent = cat.label;
+        btn.onclick = () => {
+          activeCategory = cat.id;
+          renderFilters();
+          renderModules();
+        };
+        filterBar.appendChild(btn);
+      });
+    }
+
+    function renderModules() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = MODULES
+        .map((m, idx) => ({ m, idx }))
+        .filter(({ m }) => {
+          const matchCat =
+            activeCategory === 'all' ||
+            (activeCategory === 'model' ? Boolean(m.model) : m.bab === activeCategory);
+          const matchQ =
+            !q ||
+            (m.title || '').toLowerCase().includes(q) ||
+            (m.subtitle || '').toLowerCase().includes(q) ||
+            (m.babLabel || '').toLowerCase().includes(q) ||
+            (m.model && m.model.toLowerCase().includes(q)) ||
+            (m.html || '').toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+      resetBtn.classList.toggle('hidden', activeCategory === 'all' && !q);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        resultLabel.textContent = '0 modul ditemukan';
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      const catObj = CATEGORIES.find(c => c.id === activeCategory);
+      resultLabel.textContent = `Menampilkan ${filtered.length} modul${activeCategory !== 'all' ? ' — ' + catObj.label : ''}`;
+
+      grid.innerHTML = filtered.map(({ m, idx }) => {
+        const c = COLOR_MAP[m.color] || COLOR_MAP.emerald;
+        const modelBadge = m.model
+          ? `<span class="inline-flex items-center rounded-md bg-slate-900 px-2 py-0.5 text-[11px] font-bold text-white">${escapeHtml(m.model)}</span>`
+          : '';
+        const isExternal = /^https?:\/\//i.test(String(m.html || '').trim());
+        const metaText = m.sizeHtml
+          ? `Format: <strong class="text-slate-700">${isExternal ? 'Tautan Web' : 'HTML'}</strong> &bull; Ukuran: <strong class="text-slate-700">${escapeHtml(m.sizeHtml)}</strong>`
+          : `Format: <strong class="text-slate-700">${isExternal ? 'Tautan Web' : 'HTML Interaktif'}</strong>`;
+
+        const adminActions = isAdmin
+          ? `
+            <div class="mt-2 grid grid-cols-2 gap-2 border-t border-dashed border-amber-300 pt-2.5">
+              <button
+                type="button"
+                onclick="openEditModule(${idx})"
+                class="inline-flex items-center justify-center rounded-xl border border-amber-300 bg-amber-50 px-3 py-1.5 text-[11px] font-bold text-amber-900 hover:bg-amber-100 transition"
+              >
+                Edit Link / Info
+              </button>
+              <button
+                type="button"
+                onclick="deleteModule(${idx})"
+                class="inline-flex items-center justify-center rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-[11px] font-bold text-rose-700 hover:bg-rose-100 transition"
+              >
+                Hapus
+              </button>
+            </div>
+          `
+          : '';
+
+        return `
+          <article class="card-hover flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <div class="h-1.5 w-full ${c.bar}"></div>
+            <div class="flex flex-1 flex-col p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${c.badge}">
+                  ${escapeHtml(m.babLabel || 'Modul IPA')}
+                </span>
+                ${modelBadge}
+              </div>
+
+              <h3 class="mt-3 text-base font-extrabold leading-snug text-slate-900">${escapeHtml(m.title)}</h3>
+              <p class="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600">${escapeHtml(m.subtitle)}</p>
+
+              <div class="mt-4 flex items-center gap-2 text-[11px] font-medium text-slate-500 border-t border-slate-100 pt-3">
+                <span>${metaText}</span>
+              </div>
+
+              <div class="mt-3 flex flex-col gap-2">
+                <a
+                  href="${escapeHtml(getModuleHref(m.html))}"
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex w-full items-center justify-center rounded-xl px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition ${c.btn}"
+                >
+                  Buka Materi Web
+                </a>
+                <button
+                  type="button"
+                  onclick='copyLink(${JSON.stringify(m.html)}, ${JSON.stringify(m.title)})'
+                  class="inline-flex w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+                >
+                  Salin Link LMS
+                </button>
+              </div>
+              ${adminActions}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openAddModule() {
+      document.getElementById('module-modal-title').textContent = 'Tambah Modul HTML Baru';
+      document.getElementById('edit-index').value = '-1';
+      document.getElementById('f-title').value = '';
+      document.getElementById('f-subtitle').value = '';
+      document.getElementById('f-bab').value = activeCategory.startsWith('bab') ? activeCategory : 'bab1';
+      document.getElementById('f-bab-label').value = '';
+      document.getElementById('f-html').value = '';
+      document.getElementById('f-model').value = '';
+      document.getElementById('f-color').value = 'emerald';
+      document.getElementById('f-size').value = '';
+      openModal('module-modal');
+    }
+
+    window.openEditModule = function(index) {
+      const m = MODULES[index];
+      if (!m) return;
+      document.getElementById('module-modal-title').textContent = 'Edit Modul & Tautan HTML';
+      document.getElementById('edit-index').value = String(index);
+      document.getElementById('f-title').value = m.title || '';
+      document.getElementById('f-subtitle').value = m.subtitle || '';
+      document.getElementById('f-bab').value = m.bab || 'bab1';
+      document.getElementById('f-bab-label').value = m.babLabel || '';
+      document.getElementById('f-html').value = m.html || '';
+      document.getElementById('f-model').value = m.model || '';
+      document.getElementById('f-color').value = m.color || 'emerald';
+      document.getElementById('f-size').value = m.sizeHtml || '';
+      openModal('module-modal');
+    };
+
+    window.deleteModule = function(index) {
+      const m = MODULES[index];
+      if (!m) return;
+      if (!confirm(`Hapus modul "${m.title}" dari portal?`)) return;
+      MODULES.splice(index, 1);
+      saveModules();
+      renderModules();
+      showToast('Modul dihapus: ' + m.title);
+    };
+
+    function exportPortalHtml() {
+      const docClone = document.documentElement.cloneNode(true);
+      const serializedModules = JSON.stringify(MODULES, null, 2);
+      const activeHash = getActiveAdminHash();
+      const htmlString = '<!DOCTYPE html>\n' + docClone.outerHTML;
+
+      const startMarker = '/*__PORTAL_CONFIG_START__*/';
+      const endMarker = '/*__PORTAL_CONFIG_END__*/';
+      const sIdx = htmlString.indexOf(startMarker);
+      const eIdx = htmlString.indexOf(endMarker);
+
+      if (sIdx === -1 || eIdx === -1) {
+        showToast('Gagal mengekspor: penanda konfigurasi tidak ditemukan.');
+        return;
+      }
+
+      const replacement = `${startMarker}\n    const DEFAULT_MODULES = ${serializedModules};\n    const EMBEDDED_ADMIN_HASH = ${JSON.stringify(activeHash)};\n    `;
+      const finalHtml = htmlString.slice(0, sIdx) + replacement + htmlString.slice(eIdx);
+
+      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'portal_ipa_kelas8.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File portal_ipa_kelas8.html berhasil diunduh.');
+    }
+
+    // Event bindings
+    adminToggleBtn.addEventListener('click', () => {
+      if (isAdmin) {
+        adminToolbar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        document.getElementById('login-error').classList.add('hidden');
+        document.getElementById('admin-password-input').value = '';
+        openModal('login-modal');
+        setTimeout(() => document.getElementById('admin-password-input').focus(), 50);
+      }
+    });
+
+    document.getElementById('login-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const input = document.getElementById('admin-password-input').value;
+      const enteredHash = await hashPassword(input);
+      const targetHash = getActiveAdminHash();
+      if (enteredHash === targetHash) {
+        isAdmin = true;
+        try { sessionStorage.setItem(SESSION_ADMIN_KEY, '1'); } catch (err) {}
+        closeModal('login-modal');
+        updateAdminUI();
+        showToast('Mode Admin aktif. Anda dapat mengelola modul.');
+      } else {
+        document.getElementById('login-error').classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('btn-logout-admin').addEventListener('click', () => {
+      isAdmin = false;
+      try { sessionStorage.removeItem(SESSION_ADMIN_KEY); } catch (err) {}
+      updateAdminUI();
+      showToast('Keluar dari Mode Admin.');
+    });
+
+    document.getElementById('btn-add-module').addEventListener('click', openAddModule);
+    document.getElementById('btn-export-html').addEventListener('click', exportPortalHtml);
+
+    document.getElementById('btn-change-pass').addEventListener('click', () => {
+      document.getElementById('pass-error').classList.add('hidden');
+      document.getElementById('new-pass-input').value = '';
+      document.getElementById('confirm-pass-input').value = '';
+      openModal('pass-modal');
+    });
+
+    document.getElementById('pass-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const p1 = document.getElementById('new-pass-input').value;
+      const p2 = document.getElementById('confirm-pass-input').value;
+      if (p1 !== p2) {
+        document.getElementById('pass-error').classList.remove('hidden');
+        return;
+      }
+      const newHash = await hashPassword(p1);
+      try { localStorage.setItem(STORAGE_PASS_HASH_KEY, newHash); } catch (err) {}
+      closeModal('pass-modal');
+      showToast('Kata sandi admin berhasil diperbarui.');
+    });
+
+    document.getElementById('btn-reset-default').addEventListener('click', () => {
+      if (!confirm('Kembalikan daftar modul ke bawaan awal? Perubahan yang belum diekspor akan hilang.')) return;
+      try { localStorage.removeItem(STORAGE_MODULES_KEY); } catch (err) {}
+      MODULES = JSON.parse(JSON.stringify(DEFAULT_MODULES));
+      saveModules();
+      renderModules();
+      showToast('Daftar modul dikembalikan ke bawaan awal.');
+    });
+
+    document.getElementById('module-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('edit-index').value, 10);
+      const bab = document.getElementById('f-bab').value;
+      const catObj = CATEGORIES.find(c => c.id === bab);
+      const babLabelInput = document.getElementById('f-bab-label').value.trim();
+      const modelVal = document.getElementById('f-model').value.trim();
+
+      const item = {
+        title: document.getElementById('f-title').value.trim(),
+        subtitle: document.getElementById('f-subtitle').value.trim(),
+        bab,
+        babLabel: babLabelInput || (catObj ? catObj.defaultLabel : 'Modul IPA'),
+        model: modelVal || null,
+        color: document.getElementById('f-color').value,
+        html: document.getElementById('f-html').value.trim(),
+        sizeHtml: document.getElementById('f-size').value.trim()
+      };
+
+      if (idx >= 0 && idx < MODULES.length) {
+        MODULES[idx] = item;
+        showToast('Modul diperbarui: ' + item.title);
+      } else {
+        MODULES.unshift(item);
+        showToast('Modul ditambahkan: ' + item.title);
+      }
+
+      saveModules();
+      closeModal('module-modal');
+      renderModules();
+    });
+
+    // Close modal when clicking backdrop
+    ['login-modal', 'module-modal', 'pass-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', e => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderModules();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      activeCategory = 'all';
+      searchQuery = '';
+      searchInput.value = '';
+      renderFilters();
+      renderModules();
+    });
+
+    renderFilters();
+    updateAdminUI();
+  </script>
+</body>
+</html>
